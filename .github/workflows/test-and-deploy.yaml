@@ -9,10 +9,10 @@ on:
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: bookcicle-linux-x64
     steps:
       - name: Check out code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
 
       # Setup Rust stable using dtolnay/rust-toolchain
       - name: Setup Rust stable
@@ -32,11 +32,11 @@ jobs:
   # 3) Run Tests
   # -------------
   test:
-    runs-on: ubuntu-latest
+    runs-on: bookcicle-linux-x64
     needs: [lint]
     steps:
       - name: Check out code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
 
       # Setup Rust stable again for test job
       - name: Setup Rust stable
